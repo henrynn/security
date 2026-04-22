@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Auth POC</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel hero">
+        <p class="eyebrow">Internal Agent POC</p>
+        <h1>Microsoft 账号绑定演示</h1>
+        <p class="lede">
+          这是一条最小主链路：先登录本系统，再跳转到 Microsoft 登录页完成授权，回跳后由服务端保存绑定状态。
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>1. 本系统登录</h2>
+          <span id="sessionBadge" class="badge">未登录</span>
+        </div>
+        <form id="loginForm" class="stack">
+          <label>
+            显示名
+            <input name="displayName" placeholder="例如：Alice" required />
+          </label>
+          <label>
+            邮箱前缀
+            <input name="emailAlias" placeholder="例如：alice" required />
+          </label>
+          <button type="submit">登录本系统</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>2. Microsoft 绑定</h2>
+          <span id="bindBadge" class="badge muted">未检查</span>
+        </div>
+        <div class="stack">
+          <button id="bindButton" type="button">绑定 Microsoft 账号</button>
+          <button id="unbindButton" class="secondary" type="button">解绑</button>
+          <button id="refreshButton" class="ghost" type="button">刷新状态</button>
+        </div>
+        <pre id="statusBox" class="status-box">等待查询状态...</pre>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>3. 流程说明</h2>
+        </div>
+        <ol class="stack small">
+          <li>本页面先创建一个本地演示登录态。</li>
+          <li>点击绑定后，后端生成 `state`、`nonce`、`code_verifier` 并跳去 Microsoft 登录页。</li>
+          <li>Microsoft 回调后，后端完成 code 换 token，并把绑定信息写入本地 JSON。</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

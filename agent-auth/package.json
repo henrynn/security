@@ -1,0 +1,14 @@
+{
+  "name": "agent-auth-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "POC for Microsoft account binding with OAuth 2.0 and optional Azure access follow-up.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
